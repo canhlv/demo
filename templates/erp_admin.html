@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị · Mini ERP</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/adminlte/adminlte.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='erp_admin.css') }}">
+</head>
+<body class="hold-transition layout-top-nav">
+  <div class="wrapper">
+    <nav class="main-header navbar navbar-expand navbar-dark navbar-navy" aria-label="Quản trị">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('erp_admin') }}">Mini ERP</a>
+        <a class="nav-link text-white ml-auto" href="{{ url_for('CRMIndexView.index') }}">Trang chủ</a>
+        <a class="nav-link text-white" href="{{ url_for('AuthDBView.logout') }}">Đăng xuất</a>
+      </div>
+    </nav>
+    <main class="content-wrapper">
+      <header class="content-header">
+        <div class="container">
+          <h1>Bảng điều khiển quản trị</h1>
+        </div>
+      </header>
+      <div class="content">
+        <div class="container">
+          <div class="row">
+            {% for module in modules %}
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card card-outline card-primary">
+                <div class="card-header"><h2 class="card-title">{{ module.label }}</h2></div>
+                <div class="card-body">
+                  <p class="erp-count"><strong>{{ module.count }}</strong> bản ghi</p>
+                  <a class="btn btn-outline-primary" href="{{ url_for(module.endpoint) }}">
+                    Mở {{ module.label | lower }}
+                  </a>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+body {
+  background: #f3f6fb;
+}
+
+.content-header {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.card {
+  border-radius: .7rem;
+}
+
+.erp-count strong {
+  display: inline-block;
+  margin-right: .25rem;
+  font-size: 1.6rem;
+}
