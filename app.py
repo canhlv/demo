@@ -56,7 +56,15 @@ class BusinessPartnerView(ModelView):
 
     def pre_update(self, item):
         self._strip_partner_name(item)
+        if isinstance(item.code, str):
+            item.code = item.code.strip()
         with db.session.no_autoflush:
+            if not item.code:
+                stored_code = db.session.query(BusinessPartner.code).filter(
+                    BusinessPartner.id == item.id
+                ).scalar()
+                if stored_code:
+                    item.code = stored_code
             if item.partner_type == "supplier" and db.session.query(
                 db.session.query(Quotation).filter(Quotation.partner == item).exists()
                 | db.session.query(Contract).filter(Contract.partner == item).exists()

@@ -207,6 +207,35 @@ def test_business_partner_crud(authenticated):
         assert db.session.get(BusinessPartner, item_id) is None
 
 
+@pytest.mark.parametrize(("original_code", "submitted_code", "expected_code"), [
+    ("BP-KEEP-001", "", "BP-KEEP-001"),
+    ("BP-KEEP-002", "  ", "BP-KEEP-002"),
+    ("BP-KEEP-003", "BP-NEW-001", "BP-NEW-001"),
+])
+def test_partner_code_on_edit(authenticated, original_code, submitted_code, expected_code):
+    app, client = authenticated
+    with app.app_context():
+        partner = BusinessPartner(
+            code=original_code, name=f"Existing {original_code}", partner_type="customer",
+        )
+        db.session.add(partner)
+        db.session.commit()
+        partner_id = partner.id
+
+    path = f"/partners/edit/{partner_id}"
+    updated_name = f"Updated {original_code}"
+    response = client.post(path, data={
+        "name": updated_name, "code": submitted_code, "partner_type": "customer",
+        "csrf_token": csrf(client.get(path)),
+    })
+
+    assert response.status_code == 302
+    with app.app_context():
+        partner = db.session.get(BusinessPartner, partner_id)
+        assert partner.name == updated_name
+        assert partner.code == expected_code
+
+
 def test_admin_dashboard_and_reader_role(authenticated):
     app, admin = authenticated
     dashboard = admin.get("/admin/")
