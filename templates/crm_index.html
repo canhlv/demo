@@ -1,0 +1,17 @@
+{% extends "appbuilder/base.html" %}
+{% block content %}
+  <main class="crm-home">
+    <h1>Mini CRM</h1>
+    {% if current_user.is_authenticated %}
+      <div class="crm-modules">
+        <a href="{{ url_for('BusinessPartnerView.list') }}">Đối tác</a>
+        <a href="{{ url_for('QuotationView.list') }}">Báo giá</a>
+        <a href="{{ url_for('ContractView.list') }}">Hợp đồng</a>
+        <a href="{{ url_for('InvoiceView.list') }}">Hóa đơn</a>
+        <a href="{{ url_for('PurchaseView.list') }}">Mua hàng</a>
+      </div>
+    {% else %}
+      <a class="btn btn-primary" href="{{ url_for('AuthDBView.login') }}">Đăng nhập</a>
+    {% endif %}
+  </main>
+{% endblock %}
