@@ -1,0 +1,74 @@
+:root {
+  color-scheme: light;
+  --crm-ink: #17283b;
+  --crm-muted: #52657c;
+  --crm-surface: #fff;
+  --crm-line: #dce5ed;
+  --crm-accent: #145c61;
+}
+
+body {
+  background: #f2f6f8;
+  color: var(--crm-ink);
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+
+.navbar {
+  background: #123040;
+  border: 0;
+  border-radius: 0;
+}
+
+.navbar .navbar-brand, .navbar .navbar-nav > li > a {
+  color: #eef8f6;
+}
+
+.container > .row {
+  margin-top: 1.25rem;
+}
+
+.panel, .modal-content {
+  border: 1px solid var(--crm-line);
+  border-radius: 12px;
+  background: var(--crm-surface);
+  box-shadow: 0 5px 18px rgba(23, 40, 59, 0.07);
+}
+
+.table {
+  background: var(--crm-surface);
+}
+
+.table > thead > tr > th {
+  background: #eaf1f4;
+  color: var(--crm-muted);
+}
+
+.btn-primary {
+  background: var(--crm-accent);
+  border-color: var(--crm-accent);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid #086e99;
+  outline-offset: 2px;
+}
+
+.crm-home {
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.crm-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.crm-modules a {
+  padding: 1.25rem;
+  border: 1px solid var(--crm-line);
+  border-radius: 12px;
+  background: var(--crm-surface);
+  color: var(--crm-accent);
+  font-weight: 650;
+}
