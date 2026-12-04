@@ -67,6 +67,38 @@ def test_unregistered_client_cannot_use_crud(crm):
     assert "/login/" in response.location
 
 
+def test_partner_name_is_stripped_on_save(authenticated):
+    app, client = authenticated
+    email = f"{uuid4().hex}@example.invalid"
+    created = client.post(
+        "/partners/add",
+        data={
+            "name": "  Acme  Corp  ",
+            "email": email,
+            "csrf_token": csrf(client.get("/partners/add")),
+        },
+        follow_redirects=True,
+    )
+    assert created.status_code == 200
+    with app.app_context():
+        partner = db.session.query(BusinessPartner).filter_by(email=email).one()
+        assert partner.name == "Acme  Corp"
+        partner_id = partner.id
+    updated = client.post(
+        f"/partners/edit/{partner_id}",
+        data={
+            "name": "  Beta  LLC  ",
+            "email": email,
+            "csrf_token": csrf(client.get(f"/partners/edit/{partner_id}")),
+        },
+        follow_redirects=True,
+    )
+    assert updated.status_code == 200
+    with app.app_context():
+        partner = db.session.query(BusinessPartner).filter_by(id=partner_id).one()
+        assert partner.name == "Beta  LLC"
+
+
 def test_auth_and_style_are_rendered(authenticated):
     _, client = authenticated
     response = client.get("/partners/list/")

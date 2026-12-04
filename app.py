@@ -25,6 +25,18 @@ class BusinessPartnerView(ModelView):
     search_columns = ["name", "email"]
     label_columns = {"name": "Tên đối tác", "email": "Email"}
 
+    @staticmethod
+    def _strip_partner_name(item):
+        name = getattr(item, "name", None)
+        if isinstance(name, str):
+            item.name = name.strip()
+
+    def pre_add(self, item):
+        self._strip_partner_name(item)
+
+    def pre_update(self, item):
+        self._strip_partner_name(item)
+
 
 class DocumentView(ModelView):
     list_columns = ["reference", "partner", "amount_vnd"]
