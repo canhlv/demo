@@ -56,6 +56,21 @@ class BusinessPartnerView(ModelView):
 
     def pre_update(self, item):
         self._strip_partner_name(item)
+        with db.session.no_autoflush:
+            if item.partner_type == "supplier" and db.session.query(
+                db.session.query(Quotation).filter(Quotation.partner == item).exists()
+                | db.session.query(Contract).filter(Contract.partner == item).exists()
+                | db.session.query(Invoice).filter(Invoice.partner == item).exists()
+            ).scalar():
+                raise ValueError(
+                    "Không thể đổi khách hàng đã có báo giá, hợp đồng hoặc hóa đơn thành nhà cung cấp."
+                )
+            if item.partner_type == "customer" and db.session.query(
+                db.session.query(Purchase).filter(Purchase.partner == item).exists()
+            ).scalar():
+                raise ValueError(
+                    "Không thể đổi nhà cung cấp đã có đơn mua thành khách hàng."
+                )
 
 
 class DocumentView(ModelView):

@@ -266,3 +266,25 @@ def test_document_lines_compute_total_and_partner_delete_is_restricted(authentic
     })
     with app.app_context():
         assert db.session.get(BusinessPartner, partner_id) is not None
+
+
+@pytest.mark.parametrize(("model", "original_role", "new_role"), [
+    (Quotation, "customer", "supplier"),
+    (Purchase, "supplier", "customer"),
+])
+def test_referenced_partner_keeps_document_role(authenticated, model, original_role, new_role):
+    app, client = authenticated
+    name = f"ERP role check {original_role}"
+    with app.app_context():
+        partner = BusinessPartner(name=name, partner_type=original_role)
+        db.session.add(model(reference=f"ROLE-{original_role}", partner=partner))
+        db.session.commit()
+        partner_id = partner.id
+    route = f"/partners/edit/{partner_id}"
+    response = client.post(route, data={
+        "name": name, "partner_type": new_role,
+        "csrf_token": csrf(client.get(route)),
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    with app.app_context():
+        assert db.session.get(BusinessPartner, partner_id).partner_type == original_role
