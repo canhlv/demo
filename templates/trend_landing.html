@@ -1,5 +1,13 @@
 <!doctype html>
 <html lang="vi">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body><!-- Landing page integration point for the authorized Coding Agent. --></body>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/static/trend-landing/site.css"></head>
+<body>
+<header><strong>Trend</strong> <nav><a href="#products">Sản phẩm</a> <a href="#demo">Demo</a></nav></header>
+<section id="demo"><h1>Video xu hướng</h1>
+<video src="/static/trend-landing/video-part-1.mp4" controls autoplay muted loop playsinline></video>
+<video src="/static/trend-landing/video-part-2.mp4" controls autoplay muted loop playsinline></video>
+</section>
+<section id="products" class="grid">{% for item in products %}<article><h2>{{ item.product }}</h2><p>{{ item.category }} · {{ item.units_sold }}/{{ item.window_days }} ngày</p><a href="{{ item.url }}">Xem chi tiết</a></article>{% endfor %}</section>
+<footer><a href="#demo">Đặt lịch demo</a></footer>
+</body>
 </html>

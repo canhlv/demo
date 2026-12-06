@@ -1,1 +1,5 @@
 /* Styles for the trend landing page. */
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+img,video{max-width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem}
+article,header,footer,section{box-sizing:border-box;padding:.5rem;overflow-wrap:anywhere}

@@ -106,4 +106,13 @@ def create_app(config=None):
             view.datamodel = SQLAInterface(model, db.session)
             builder.add_view(view, label)
         app.extensions["crm_builder"] = builder
+    import json
+    from flask import render_template
+    with open(os.path.join(app.static_folder, "trend-landing", "catalog.json"), encoding="utf-8") as catalog_file:
+        catalog = json.load(catalog_file)
+
+    @app.route("/trend-landing/")
+    def trend_landing():
+        return render_template("trend_landing.html", products=catalog["products"])
+
     return app
